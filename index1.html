@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HelpNear – Find Help Around You</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home" aria-label="HelpNear home"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 2C10 2 5 7.3 5 13.8 5 22 17 32 17 32s12-10 12-18.2C29 7.3 24 2 17 2z" fill="#1769e0"/><path d="M15 8h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#fff"/></svg>HelpNear</a>
+<ul id="menu">
+<li><a href="#home" data-i18n="home">Home</a></li><li><a href="#services" data-i18n="services">Services</a></li><li><a href="#about" data-i18n="about">About Us</a></li><li><a href="#add" data-i18n="add">Add a Place</a></li><li><a href="#track" data-i18n="track">Track Request</a></li>
+<li class="mob"><select class="langsel" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></li>
+<li class="mob"><a href="#" class="loginlink" data-i18n="login">Login / Sign Up</a></li></ul>
+<select class="langsel" id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
+<button class="btn sm login" id="loginBtn" data-i18n="login">Login / Sign Up</button>
+<button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div>
+<span class="pill" data-i18n="mission">One Website, Multiple Public Solutions.</span>
+<h1 style="margin-top:14px" data-i18n="heroH">Help is closer than you think.</h1>
+<p data-i18n="heroP">Find hospitals, blood banks, NGOs and essential public services near your location.</p>
+<form class="search" id="heroSearch"><input id="q" placeholder="Enter your area or pincode (e.g. Andheri, 400053)" aria-label="Area or pincode"><button class="btn" type="submit" data-i18n="search">Search</button><button class="btn ghost" type="button" id="locate">📍 <span data-i18n="locate">Use My Current Location</span></button></form>
+<div class="mapnote" id="where">Showing results around Mumbai (default).</div>
+</div>
+<svg viewBox="0 0 480 340" role="img" aria-label="Illustration of Mumbai skyline with a location pin"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e8f6ff"/></linearGradient></defs><rect width="480" height="340" fill="url(#sk)"/><circle cx="380" cy="70" r="34" fill="#fff6c8"/>
+<path d="M0 262h480v78H0z" fill="#2c8ae8"/><path d="M0 262c40-8 80 8 120 0s80-8 120 0 80 8 120 0 80-8 120 0" stroke="#7cc4ff" stroke-width="3" fill="none"/>
+<g fill="#1f5fb8"><rect x="30" y="170" width="40" height="92"/><rect x="80" y="130" width="46" height="132"/><rect x="136" y="190" width="38" height="72"/><rect x="300" y="150" width="44" height="112"/><rect x="354" y="188" width="36" height="74"/><rect x="400" y="120" width="50" height="142"/></g>
+<g fill="#cfeaff"><rect x="38" y="182" width="8" height="8"/><rect x="54" y="182" width="8" height="8"/><rect x="90" y="146" width="8" height="8"/><rect x="108" y="146" width="8" height="8"/><rect x="90" y="170" width="8" height="8"/><rect x="410" y="136" width="8" height="8"/><rect x="430" y="136" width="8" height="8"/><rect x="410" y="162" width="8" height="8"/><rect x="310" y="166" width="8" height="8"/><rect x="326" y="166" width="8" height="8"/></g>
+<g stroke="#0f3f85" stroke-width="3" fill="#fff"><path d="M190 262v-110h100v110z"/><path d="M190 152a50 50 0 0 1 100 0" /><path d="M215 262v-60a25 25 0 0 1 50 0v60" fill="#cfeaff"/></g>
+<text x="240" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3f85">GATEWAY</text>
+<path d="M240 14c-26 0-46 20-46 46 0 32 46 78 46 78s46-46 46-78c0-26-20-46-46-46z" fill="#d92d3a" stroke="#fff" stroke-width="4"/><path d="M233 40h14v14h14v14h-14v14h-14V68h-14V54h14z" fill="#fff" transform="translate(0 -4)"/></svg>
+</div></section>
+
+<section id="services"><div class="wrap">
+<h2 class='sec-h' data-i18n='exH'>Explore nearby places</h2><p class='sec-p'>Pick a category to find places around your location. Enter an area above or allow location access when asked.</p>
+<div class='grid exgrid' id='svcGrid'></div></div></section>
+
+<section id="nearby" style="padding-top:0"><div class="wrap">
+<a class='back' href='#services'>← All categories</a>
+<h2 class='sec-h' id='catTitle'>Nearby places</h2>
+<p class='sec-p'><span class='tag'>Demo data</span>Sample listings are fictional, with no verified hours or ratings. Real places can be loaded from OpenStreetMap when the site runs on your own domain.</p>
+<div class='fbar'><input type='search' id='ps' placeholder='Search places by name or address' aria-label='Search places'><select id='fd' aria-label='Maximum distance'><option value='0'>Any distance</option><option value='2'>Within 2 km</option><option value='5'>Within 5 km</option><option value='10'>Within 10 km</option></select><select id='fr' aria-label='Minimum rating'><option value='0'>Any rating</option><option value='3'>3 stars and up</option><option value='4'>4 stars and up</option></select><label><input type='checkbox' id='fo'> Open now</label></div>
+<div class='acts' style='margin:0 0 10px'><button class='btn sm ghost' id='osmBtn' type='button'>Load real places from OpenStreetMap</button><a class='btn sm ghost' href='#add'>+ Suggest a place</a></div><div class='mapnote' id='osmMsg' role='status' style='margin-bottom:14px'></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+<div class="list" id="list"></div></div></section>
+
+<section id="mapsec" style="padding-top:0"><div class="wrap">
+<h2 class="sec-h" data-i18n="mapH">Map view</h2>
+<div class="mapbox">
+<form class="search" id="mapSearch" style="margin:0"><input id="mq" placeholder="Search a location on the map (e.g. Dadar)" aria-label="Search map location"><button class="btn" type="submit" data-i18n="search">Search</button></form>
+<div class="livebar"><button class="btn" type="button" id="liveBtn" aria-pressed="false">📡 Start live location</button><button class="btn ghost" type="button" id="centerBtn">🎯 Center on me</button><span id="liveInfo" role="status" aria-live="polite">Live location is off.</span></div>
+<div id="map" role="region" aria-label="Map of nearby services"></div>
+<div class="mapnote">Markers: 🏥 hospital · 🩸 blood bank · 🤝 NGO · 🍲 food donation · 💧 water point. Map tiles © OpenStreetMap contributors load when the site runs on a page that allows them.</div>
+</div></div></section>
+
+<section id="slumPanel" style="padding-top:0"><div class="wrap"><div class="slumbox">
+<h2 class="sec-h">🏘️ Slum Areas &amp; Narrow Lanes (Galis) – Smart Explored Path Detection</h2>
+<p>HelpNear introduces a <b>Smart Explored Path Detection System</b> to help people navigate unfamiliar areas, especially slum areas with narrow and interconnected streets. Using GPS tracking and digital maps, it automatically marks the streets you have already travelled. If you enter the same street again, HelpNear tells you the path is already explored. Unexplored streets are shown in a different colour, so you find new routes, avoid repetition, save time and move with confidence.</p>
+<div class="slumbtns">
+<button class="btn" type="button" id="exStart">🧭 Start path tracking</button>
+<button class="btn ghost" type="button" id="exNext">➡️ Nearest unexplored lane</button>
+<button class="btn ghost" type="button" id="exReset">♻️ Reset explored paths</button>
+<label><input type="checkbox" id="exSim"> Test mode (click on map to “walk”)</label>
+</div>
+<div class="legend"><span><i style="background:#2f9e44"></i>Explored</span><span><i style="background:#f08c00"></i>Unexplored</span><span><i style="background:#e03131"></i>Already explored – re-entered</span></div>
+<div id="exStat" role="status" aria-live="polite">Press “Start path tracking” to begin.</div>
+<div id="exBanner" role="alert" hidden></div>
+</div></div></section>
+
+<section id="emergency" style="padding-top:0"><div class="wrap"><div class="emerg">
+<h2>🚨 <span data-i18n="emH">Emergency help</span></h2>
+<p>In a life-threatening situation, call now. Don’t wait to search.</p>
+<div class="nums">
+<div class="num"><b>112</b><small>National Emergency Response Support System (primary number)</small><a href="tel:112">Call 112</a></div>
+<div class="num"><b>108</b><small>Ambulance (check local availability)</small><a href="tel:108">Call 108</a></div>
+<div class="num"><b>101</b><small>Fire services</small><a href="tel:101">Call 101</a></div>
+<div class="num"><b>100</b><small>Police (older number; 112 is now the main one)</small><a href="tel:100">Call 100</a></div>
+</div></div></div></section>
+
+<section id="add" style="padding-top:0"><div class="wrap two">
+<div><h2 class="sec-h" data-i18n="addH">Suggest a helpful place</h2><p class="sec-p">Know a hospital, blood bank, NGO, food centre or water point that others should find? Send it in. An admin reviews every submission before it becomes public.</p>
+<form id="addForm" class="card">
+<label for="pn">Place name</label><input id="pn" required maxlength="80">
+<label for="pc">Service category</label><select id="pc" required><option value="">Select…</option><option value="hospital">Hospital</option><option value="blood">Blood bank</option><option value="ngo">NGO</option><option value="food">Food donation centre</option><option value="water">Free drinking water point</option></select>
+<label for="pa">Address</label><input id="pa" required maxlength="160">
+<label for="pt">Contact number</label><input id="pt" type="tel" inputmode="tel" maxlength="20">
+<label for="pd">Description</label><textarea id="pd" maxlength="400"></textarea>
+<label for="pi">Upload image</label><input id="pi" type="file" accept="image/*">
+<div style="margin-top:18px"><button class="btn" type="submit">Submit for verification</button></div>
+<div class="msg" id="addMsg" role="status"></div></form></div>
+<div id="track"><h2 class="sec-h" data-i18n="trackH">Track your request</h2><p class="sec-p">Enter the request ID you received after submitting a place.</p>
+<form class="card" id="trackForm"><label for="rid" style="margin-top:0">Request ID</label><input id="rid" placeholder="e.g. HN-1001" required>
+<div style="margin-top:16px"><button class="btn" type="submit">Track request</button></div>
+<div class="steps" id="steps" aria-live="polite"></div><div class="msg" id="trMsg" role="status"></div>
+<p class="mapnote">Try demo IDs: HN-1001 (under review), HN-1002 (approved), HN-1003 (rejected).</p></form></div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap">
+<h2 class="sec-h" data-i18n="aboutH">Making communities more helpful.</h2>
+<p class="sec-p">HelpNear connects people with important public services and makes essential information easier to access, all in one place.</p>
+<div class="grid"><div class="card svc"><div class="ico">✅</div><h3>Verified information</h3><p>Every community submission is reviewed before it goes live.</p></div>
+<div class="card svc"><div class="ico">🤝</div><h3>Community driven</h3><p>Neighbours add and improve the places that help them most.</p></div>
+<div class="card svc"><div class="ico">🌐</div><h3>Accessible for everyone</h3><p>Works on any phone, in English, Hindi and Marathi.</p></div></div>
+</div></section>
+<section id='admin' hidden><div class='wrap'><h2 class='sec-h'>Admin review (demo)</h2><p class='sec-p'>Pending submissions from this browser. A real site needs an admin login (for example Firebase Auth with an admin role) so only staff can approve places.</p><div id='adminList'></div></div></section>
+</main>
+
+<footer><div class="wrap"><b>HelpNear</b> · Help is Closer Than You Think.<br>Listings shown are demo data. In an emergency, call 112. · <a href='#admin'>Admin (demo)</a></div></footer>
+
+<dialog id="detail"></dialog>
+<dialog id="login"><h2>Login / Sign up</h2><p class="mapnote">Demo form. Real accounts need Firebase Authentication, which you connect in your own project.</p>
+<form id="loginForm"><label for="le" style="display:block;font-weight:700;margin:12px 0 6px">Email</label><input id="le" type="email" required><label for="lp" style="display:block;font-weight:700;margin:12px 0 6px">Password</label><input id="lp" type="password" minlength="6" required>
+<div class="acts"><button class="btn" type="submit">Continue</button><button class="btn ghost" type="button" data-close>Cancel</button></div><div class="msg" id="lmsg"></div></form></dialog>
+
+<script src="script1.js"></script>
+</body>
+</html>
