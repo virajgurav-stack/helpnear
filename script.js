@@ -178,3 +178,9 @@ map.fitBounds(b.line.getBounds(),{maxZoom:18,padding:[40,40]});b.line.openToolti
 $('#exReset').onclick=function(){EX.seen={};exSave();EX.dist=0;EX.prev=null;EX.last=null;EX.cand=null;if(EX.trail){map.removeLayer(EX.trail);EX.trail=null}EX.lanes.forEach(function(l){exPaint(l)});exStat('Reset done.')};
 function slumMode(){var on=location.hash==='#cat-slum';document.body.classList.toggle('slum',on);if(!on&&EX.on)exStop()}
 window.addEventListener('hashchange',slumMode);slumMode();
+
+/* ===== Animated map background: twinkling dots ===== */
+(function(){var g=document.getElementById('bgDots');if(!g)return;
+for(var i=0;i<26;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+c.setAttribute('cx',Math.random()*2576|0);c.setAttribute('cy',Math.random()*1438|0);c.setAttribute('r',(2+Math.random()*3).toFixed(1));
+c.setAttribute('class','dot');c.style.animationDelay=(Math.random()*4).toFixed(1)+'s';g.appendChild(c)}})();
