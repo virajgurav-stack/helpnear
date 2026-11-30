@@ -103,3 +103,26 @@ body:not(.slum) #slumPanel{display:none}
 #exStat{margin-top:12px;font-weight:600}
 #exBanner{margin-top:10px;padding:12px 14px;border-radius:12px;background:#ffe3e3;color:#a61e1e;font-weight:700;animation:exshake .4s}
 @keyframes exshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ===== Animated map background for hero ===== */
+.hero{position:relative;overflow:hidden;background:#06101f;color:#fff}
+.hero .map-bg{position:absolute;inset:0;z-index:0}
+.hero .map-bg svg{width:100%;height:100%;border-radius:0;box-shadow:none;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,14,30,.9),rgba(5,14,30,.6) 55%,rgba(5,14,30,.2))}
+.hero .wrap{position:relative;z-index:2}
+.hero .wrap>svg{display:none}
+.hero h1{color:#fff}.hero p{color:#d6e6fb}
+.hero .pill{background:rgba(255,255,255,.14);color:#bfe3ff;backdrop-filter:blur(6px)}
+.hero .mapnote{color:#cfe3ff}
+.stage{transform-box:view-box;transform-origin:50% 50%;animation:mapdrift 28s ease-in-out infinite alternate}
+.flow{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:70 170;filter:url(#glow);animation:mapflow 3.6s linear infinite}
+.flow.f2{animation-duration:4.8s}.flow.f3{animation-duration:3s}
+.ring{stroke-width:4;transform-box:fill-box;transform-origin:center;animation:mapring 2.6s ease-out infinite;opacity:0}
+.dot{fill:#7fe3ff;animation:maptw 3s ease-in-out infinite}
+.sweep{fill:rgba(120,220,255,.10);animation:mapsweep 9s linear infinite}
+@keyframes mapdrift{from{transform:scale(1.06) translate(-30px,10px)}to{transform:scale(1.18) translate(30px,-20px)}}
+@keyframes mapflow{to{stroke-dashoffset:-240}}
+@keyframes mapring{0%{transform:scale(.3);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+@keyframes maptw{0%,100%{opacity:.1}50%{opacity:.9}}
+@keyframes mapsweep{to{transform:translateX(3400px)}}
+@media(prefers-reduced-motion:reduce){.stage,.flow,.ring,.dot,.sweep{animation:none}.ring{opacity:.6}}
